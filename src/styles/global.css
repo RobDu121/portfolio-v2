@@ -19,6 +19,9 @@
     --glow-secondary: rgba(59, 130, 246, 0.12);
 
     --border: #26384e;
+
+    --page-exit-duration: 0.3s;
+    --page-enter-duration: 0.5s;
 }
 body{
     background-color: var(--background);
@@ -208,6 +211,26 @@ html{
         transform: translateY(0);
     }
 }
+@keyframes pageExit {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to{
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
 /* prefers-reduced-motion allows the animation to run when the user hasn't requested reduced motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -229,4 +252,30 @@ html{
     #home .hero-button{
         animation-delay: 0.4s;
     }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+    ::view-transition-old(root) {
+        animation: pageExit 
+            var(--page-exit-duration)
+            ease-in-out both;
+        
+        
+    }
+    ::view-transition-new(root) {
+        animation: pageEnter
+            var(--page-enter-duration)
+            ease-in-out both;
+        animation-delay: 0.1s;
+    }
+    ::view-transition-group(site-header),
+    ::view-transition-new(site-header) {
+        animation: none;
+    }
+    ::view-transition-old(site-header){
+        display: none;
+    }
+    
 }
