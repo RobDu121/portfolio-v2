@@ -4,13 +4,37 @@ import { withBase } from "../utils/paths";
 
 <header>
     <nav aria-label="Main navigation">
-        <a href={withBase("#home")} class="logo">RD.</a>
-        <a href={withBase("#home")}>Home</a>
-        <a href={withBase("#about")}>About Me</a>
-        <a href={withBase("#skills")}>Skills</a>
-        <a href={withBase("#projects")}>Projects</a>
-        <a href={withBase("#contact")}>Contact Me</a>
-        <a href="https://github.com/RobDu121" target="_blank" rel="noopener noreferrer">My GitHub</a>
+
+        <a href={withBase("#home")} class="logo">Robert Dutt.</a>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href={withBase("#home")}>Home</a>
+            <a href={withBase("#about")}>About Me</a>
+            <a href={withBase("#skills")}>Skills</a>
+            <a href={withBase("#projects")}>Projects</a>
+            <a href={withBase("#contact")}>Contact Me</a>
+
+            <a
+                href="https://github.com/RobDu121"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                My GitHub
+            </a>
+        </div>
+
     </nav>
 </header>
 
@@ -19,48 +43,191 @@ import { withBase } from "../utils/paths";
         position: sticky;
         top: 0;
         z-index: 100;
+
+        background-color: var(--header-background);
+        backdrop-filter: blur(16px);
+        
+        border-bottom: 1px solid var(--border);
     }
     nav{
-        min-height: 80px;
-        
-        padding: 20px 40px;
-        background-color: #172338;
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        gap: 30px;
+
+        max-width: 1200px;
+        min-height: 76px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 4vw, 3rem);
+
+        box-sizing: border-box;
     }
     nav a{
-        color: #ffffff;
+        position: relative;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
         text-decoration: none;
+        padding-block: 8px;
         transition: color 0.3s ease;
     }
-    nav a:focus-visible {
-        outline: 2px solid #93c5fd;
+    nav a:hover{
+        color: var(--accent);
+    }
+    nav a:focus-visible{
+        outline: 2px solid var(--accent);
         outline-offset: 5px;
         border-radius: 4px;
     }
-    nav a:hover{
-        color: #93c5fd;
+    /* Underline effect for nav links */
+    nav a:not(.logo)::after{
+        /* Create a pseudo-element for the underline */
+        content: "";
+        /* Position it absolutely at the bottom of the link */
+        position: absolute;
+        /* Stretch it across the full width of the link */
+        left: 0;
+        bottom: 0;
+        
+        width: 100%;
+        height: 2px;
+
+        background-color: var(--accent);
+        border-radius: 2px;
+        /* Initially, the underline is hidden by scaling it down to 0 on the X-axis */
+        transform: scaleX(0);
+        /* Set the transform origin to the left so that the underline grows from left to right */
+        transform-origin: left;
+        transition: transform 0.3s ease;
     }
-    .logo{
+    nav a:not(.logo):hover::after, nav a:not(.logo):focus-visible::after{
+        /* On hover, scale the underline back to its full width (scaleX(1)) */
+        transform: scaleX(1);
+    }
+    nav .logo{
         margin-right:auto;
-        font-size: 24px;
-        color: #60a5fa;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        color: var(--accent);
         text-decoration: none;
+        transition: scale 0.3s ease, color 0.3s ease;
     }
-    @media (max-width: 600px){
+    nav .logo:hover{
+        scale: 1.1;
+        color: var(--accent-hover);
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 2.5vw, 2rem);
+    }
+    .menu-toggle {
+        display: none;
+    }
+    .menu-toggle span {
+        display: block;
+        width: 26px; 
+        height: 2px;
+        background-color: var(--text);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    /* :nth-child() pseudo-class selects an element based on its position among its siblings */
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    .menu-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+        border-radius: 6px;
+    }
+
+    @media (max-width: 768px){
         nav{
             flex-wrap: wrap;
-            justify-content: center;
-            padding: 16px;
-            gap: 12px;
+            padding: 16px; 
             min-height: 0;
         }
-        .logo{
-            flex-basis: 100%;
-            text-align: center;
-            margin-right: 0;
+        .menu-toggle[data-ready]{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-links{
+            flex-direction: column;
+            width: 100%;
+            gap: 16px;
+            padding-block: 20px;
+        }
+        .menu-toggle[data-ready][aria-expanded="false"] + .nav-links {
+            display: none;
+        }
+    }
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        header {
+            animation: fadeDown 0.6s ease-out;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .menu-toggle span {
+            transition: none;
         }
     }
 </style>
+
+<script>
+    /* Enable the mobile menu only when JavaScript is available. */
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    /* Checks that the selected element exists and is an HTML button*/
+    if (menuButton instanceof HTMLButtonElement) {
+        /* Adds the atribute that activates mobile CSS */
+        menuButton.setAttribute('data-ready', '');
+
+        /* Tells the browser to execute the enclosed function whenever the button is clicked */
+        menuButton.addEventListener('click', () => {
+            const isOpen =
+                /* getAttribute() retrieves an atrribute's value as a string, or returns null if it's missing. We are comparing that value to the string 'true' to produce a Boolean.*/
+                menuButton.getAttribute('aria-expanded') === 'true';
+            
+            /* Sets attribute to the opposite of the Boolean isOpen. */
+            menuButton.setAttribute(
+                'aria-expanded',
+                String(!isOpen)
+            );
+        });
+        navLinks?.addEventListener('click', (event) => {
+            if(!(event.target instanceof Element)) return;
+            if(!event?.target.closest('a')) return;
+
+            menuButton.setAttribute('aria-expanded', 'false')
+        })
+    }
+</script>

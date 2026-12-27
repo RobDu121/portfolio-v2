@@ -1,33 +1,77 @@
+/* 
+    :root selects the root element of the HTML document. These variables define the color scheme for the entire application.
+*/
 
+:root {
+    --background: #080f1c;
+    /* Surface colors for different UI elements */
+    --surface: #0b1626;
+    --surface-light: #132238;
 
+    --text: #f4f8ff;
+    --text-muted: #c4d4e5;
+
+    /* Accent refers to the primary interactive elements */
+    --accent: #5eead4;
+    --accent-hover: #99f6e4;
+
+    --glow-primary: rgba(94, 234, 212, 0.15);
+    --glow-secondary: rgba(59, 130, 246, 0.12);
+
+    --border: #26384e;
+}
 body{
-    background-color: #0b1120;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+
+    /* Use system fonts for better performance and user experience */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     margin: 0;
 }
+/* 
+    rem stands for root em, a relative unit based on the font size of the root HTML element.
+    Default font size is usually 16px, so 1rem = 16px.
+    em is relative to the font size of the parent element. 
+*/
+
 h1 {
-    color: #60a5fa;
-    font-size: clamp(32px, 5vw, 56px);
+    color: var(--text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
     font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-top: 16px;
+    margin-bottom: 16px;
 }
 h2{
-    font-size: 32px;
-    font-weight: 400;
+    color: var(--text);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-top: 0px;
+    margin-bottom: 20px;
 }
 p{
-    font-size: 18px;
-    line-height: 1.6;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+/* 
+    The max-width property is used to limit the width of the paragraph text for better readability.
+    70ch means 70 times the advance width of 0 character, which is a good measure for line length in typography.
+*/
+#about p {
+    max-width: 70ch;
 }
 .content-section{
     max-width: 900px;
     padding: 30px;
-    margin-bottom: 40px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-bottom: clamp(1.5rem, 4vw, 4rem);
+    margin-inline: auto;
     box-sizing: border-box;
-    background-color: #172338;
-    border: 1px solid #334155;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
     scroll-margin-top: 140px;
 }
@@ -41,22 +85,38 @@ p{
     gap:20px;
 }
 .hero-label{
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
-    color: #93c5fd;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+.hero-subtitle{
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+.hero-description{
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    max-width: 55ch;
+    margin-inline: auto;
+    line-height: 1.7;
 }
 .hero-button{
     display: inline-block;
-    background-color: #2563eb;
-    color: #ffffff;
-    padding: 12px 24px;
+    background-color: var(--accent);
+    color: var(--surface);
+    padding: 14px 28px;
+    font-weight: 700;
     border-radius: 8px;
     margin-top: 20px;
     text-decoration: none;
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 .hero-button:hover{
-    background-color: #1d4ed8;
+    background-color: var(--accent-hover);
     transform: translateY(-3px);
 }
 .skills-grid{
@@ -65,13 +125,13 @@ p{
     gap: 20px;
 }
 .skill-card{
-    background-color: #0b1120;
+    background-color: var(--surface-light);
     padding: 20px;
-    border: 1px solid #334155;
+    border: 1px solid var(--border);
     border-radius: 10px;
 }
 .skill-card h3{
-    color: #60a5fa;
+    color: var(--accent);
     margin-top: 0;
 }
 .skill-card ul{
@@ -109,20 +169,64 @@ p{
     background-color: #203955;
     transform: translateY(-3px);
 }
+/* For the radial gradients, at % % refers to the position of the gradient, (x, y) is the position, 0% is the top/left, 100% is the bottom/right. */
 #home{
     text-align: center;
-    padding-top: 80px;
-    padding-bottom: 80px;
+
+    padding-inline: clamp(1rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 9vw, 8rem);
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            var(--glow-primary),
+            transparent 60%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            var(--glow-secondary),
+            transparent 45%
+        ),
+        var(--surface);
 }
 html{
     scroll-behavior: smooth;
 }
 @media (max-width: 600px) {
-    #home{
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
-    .content-sections[id]{
+    .content-section[id]{
         scroll-margin-top: 150px;
+    }
+}
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* prefers-reduced-motion allows the animation to run when the user hasn't requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    #home > * {
+        animation: fadeUp 0.8s ease-out backwards;
+    }
+    #home .hero-label{
+        animation-delay: 0s;
+    }
+    #home h1{
+        animation-delay: 0.1s;
+    }
+    #home .hero-subtitle{
+        animation-delay: 0.2s;
+    }
+    #home .hero-description{
+        animation-delay: 0.3s;
+    }
+    #home .hero-button{
+        animation-delay: 0.4s;
     }
 }
