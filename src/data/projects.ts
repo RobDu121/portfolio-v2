@@ -3,6 +3,7 @@ import type {Project} from "../types/project";
 export const projects: Project[] = [
         {
             title: "Cookie Cats A/B Testing",
+            summary: "Analyzed a randomized A/B test involving 90,189 players using SQL and Python, identifying a 0.82 percentage-point improvement in seven-day retention for players assigned to Gate 30.",
             problem: "Cookie Cats is a mobile puzzle game that uses progression gates to control when players can advance. This project evaluates whether moving a gate from level 30 to level 40 affects player retention and engagement using a randomized A/B test of 90,189 players.",
             methods: "Used SQL and Python to analyze player retention, explore game-round distributions, investigate outliers, conduct hypothesis tests, and construct confidence intervals.",
             results: "Gate 30 achieved 19.02% seven-day retention compared with 18.20% for Gate 40. A two-proportion z-test found a statistically significant difference (p ≈ 0.00155), favoring Gate 30. Engagement tests did not identify a statistically significant difference in game rounds played.",
@@ -82,6 +83,7 @@ export const projects: Project[] = [
     },
     {
         title: "Music Store Dashboard",
+        summary: "Used SQL to join relational tables and analyze revenue, customer purchasing behavior, music preferences, and employee sales performance. Developed an interactive Power BI dashboard to communicate findings.",
         problem: "Analyze sales transactions from a digital music store to understand revenue performance, customer purchasing behavior, music preferences, and sales support employee performance. The goal was to transform relational database records into actionable business insights using SQL and Power BI.",
         methods: "Used SQL to join relational tables, calculate revenue metrics, analyze monthly and geographic sales, rank top-performing artists and genres, and examine customer spending and employee performance. Developed a Power BI dashboard to present the analysis.",
         results: "Created SQL queries and a Power BI reporting project covering total revenue, geographic and monthly sales, genre and artist performance, top-spending customers, and revenue attributed to sales support employees.",
@@ -162,7 +164,7 @@ export const projects: Project[] = [
     },
        {
         title: "Online Retail Sales Analysis",
-        problem: "Identify sales trends and understand which products and periods contribute most to revenue.",
+        summary: "Analyzed $10.67 million in revenue across more than 20,000 orders using Python, Excel, and Power BI to identify seasonal sales trends and top-performing products.",        problem: "Identify sales trends and understand which products and periods contribute most to revenue.",
         methods: "Python for cleaning, Excel for analysis, and Power BI for visualization.",
         results: "There was $10.67 million in total revenue, with over 20,000 orders. The average order was $534 and there were 4,339 unique customers. November 2011 was the month that generated the most revenue of $1,509,496.33. DOTCOM POSTAGE was the product that generated the most revenue of $206,248.77.",
         technologies: ["Excel", "Python", "Power BI"],
@@ -222,6 +224,7 @@ export const projects: Project[] = [
     },
        {
         title: "Sales Performance Dashboard",
+        summary: "Developed a Power BI dashboard using DAX to evaluate $118.73 million in sales and $16.89 million in profit across five countries, examining product performance and profitability.",
         problem: "Understand sales performance across countries, products, and discount levels.",
         methods: "Excel, Power BI, and DAX measures.",
         results: "Across five countries, total sales reached $118.73 million, generating $16.89 million in profit. France generated the highest profit at $3.78 million, while the United States recorded approximately $25 million in sales.",

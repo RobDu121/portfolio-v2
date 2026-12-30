@@ -9,117 +9,225 @@ interface Props {
 const {project} = Astro.props;
 ---
 
-
 <article class="project-card">
-    <h3>{project.title}</h3>
-    {project.image && (
-        <img
-            src={withBase(project.image)}
-            alt={`Screenshot of ${project.title}`}
-            class="project-image"
-            loading="lazy"
-        />
+    {project.image && ( 
+        <div class="project-image-container">
+            <img
+                src={withBase(project.image)}
+                alt={`Screenshot of ${project.title}`}
+                class="project-image"
+                loading="lazy"
+            />
+        </div>
     )}
-    <p>
-        <strong>Problem</strong><br />
-        {project.problem}
-    </p>
-    <p>
-        <strong>Methods</strong><br />
-        {project.methods}
-    </p>
-    <p>
-        <strong>Results</strong><br />
-        {project.results}
-    </p>
-    <div class="technologies">
-        {project.technologies.map((tech)=> (
-            <span class="tech-tag">{tech}</span>
-        ))}
+
+    <div class="project-content">
+        <h3>{project.title}</h3>
+
+        <p class="project-summary">
+            {project.summary}
+        </p>
+
+        <div class="technologies">
+            {project.technologies.map((tech) => ( 
+                <span class="tech-tag">{tech}</span>
+            ))}
+        </div>
+        <div class="project-actions">
+            <a
+                href={withBase(`projects/${project.slug}/`)}
+                class="project-link primary-link"
+            >
+            View Details
+            </a>
+
+            {project.github && ( 
+                <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link github-link"
+                >
+                    GitHub
+                </a>
+            )}
+        </div>
+
     </div>
-    {project.github && ( 
-        <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-link"
-        >
-            View on GitHub
-        </a>
-    )}
-    <a
-        href={withBase(`projects/${project.slug}/`)}
-        class="project-link"
-    >
-        View Details
-    </a>
+
 </article>
 
 
 <style>
     .project-card{
-        background-color: #0b1120;
-        padding: 20px;
-        border: 1px solid #334155;
-        border-radius: 10px;
-        transition: border-color 0.3s ease, transform 0.3s ease;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+
+        background-color: var(--surface-light);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+
+        /* Hides content that extends beyonds the card's boundaries */
+        overflow: hidden;
+
+        /* For this, H offset, V offset, blur radius, color */
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+        transition: 
+            transform var(--transition-normal) ease, 
+            border-color var(--transition-normal) ease,
+            box-shadow: var(--transition-normal) ease;
     }
-    .project-card:hover{
-        border-color: #60a5fa;
-        transform: translateY(-5px);
+    .project-card:focus-within{
+        border-color: var(--accent);
     }
     .project-card h3{
-        font-size: 22px;
-        color: #60a5fa;
+        font-size: 1.4rem;
         font-weight: 700;
-        margin-top: 0;
-        margin-bottom: 10px;
+        color: var(--text);
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+        margin: 0;
     }
-    .project-card p{
-        font-size: 16px;
-        color: #cbd5e1;
-        margin-top: 0;
-        margin-bottom: 12px;
-    }
-    .project-card strong{
-        color: #93c5fd;
+    .project-summary{
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin: 0;
     }
     .technologies{
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 16px;
-        margin-bottom: 16px;
-        padding-top: 10px;
-        padding-bottom: 10px;
     }
     .tech-tag{
-        background-color: #203955;
-        color: #93c5fd;
-        padding: 6px 10px;
-        border-radius: 6px;
-        font-size: 13px;
+        background-color: var(--tech-tag-bg-color);
+        color: var(--accent);
+
+        border: 1px solid var(--tech-tag-border-color);
+        border-radius: 100px;
+
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    /* .project-actions refers to link buttons */
+    .project-actions{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        margin-top: auto;
+        padding-top: 8px;
+    }
+    .project-image-container {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background-color: var(--background);
+        position: relative;
+    }
+    .project-image-container::after{
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+            to top,
+            rgba(8, 15, 28, 0.25),
+            transparent 40%
+        );
+        /* Prevents the overlay from intercepting mouse and touch interactions */
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity var(--transition-normal) ease;
     }
     .project-image{
         width: 100%;
-        height: auto;
-        border-radius: 8px;
-        border: 1px solid #334155;
-        margin-bottom: 16px;
-        box-sizing: border-box;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        transition: transform var(--transition-slow) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-content{
+        display: flex;
+        flex-direction: column;
+
+        /* flex-grow allows an element to expand and occupy available space along the flex container's main axis */
+        flex-grow: 1;
+
+        padding: 24px;
+        gap: 16px;
     }
     .project-link{
         display: inline-block;
-        color: #ffffff;
-        background-color: #172338;
-        margin-bottom: 8px;
-        border-radius: 4px;
-        padding: 10px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 0.9375rem;
+        font-weight: 600;
         text-decoration: none;
-        transition: color 0.3s ease;
+        text-align: center;
+        transition: background-color var(--transition-normal) ease, color var(--transition-normal) ease, transform var(--transition-normal) ease;
     }
-    .project-link:hover{
-        color:#60a5fa;
+    .project-link:focus-visible{
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+    }
+    .primary-link{
+        background-color: var(--accent);
+        color: var(--background);
+    }
+    .primary-link:hover{
+        background-color: var(--accent-hover);
+        transform: translateY(-3px);
+    }
+    .github-link{
+        background-color: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .github-link:hover{
+        background-color: var(--surface);
+        color: var(--accent);
+        transform: translateY(-3px);
+    }
+
+    @media (hover: hover) and (pointer: fine){
+        .project-card:hover{
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.3),
+                0 0 24px rgba(94, 234, 212, 0.12);
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+        .project-card:hover .project-image-container::after{
+            opacity: 1;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        /* Disable project card, image, overlay, buttons, button links. */
+        .project-card {
+            transition: none;
+            transform: none;
+        }
+        .project-image {
+            transition: none;
+            transform: none;
+        }
+        .project-image-container::after {
+            transition: none;
+            transform: none;
+        }
+        .project-actions {
+            transition: none;
+            transform: none;
+        }
+        .project-link {
+            transition: none;
+            transform: none;
+        }
     }
 </style>

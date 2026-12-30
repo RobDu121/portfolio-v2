@@ -7,6 +7,7 @@ export interface Visualization{
 
 export interface Project{
     title: string;
+    summary: string;
     problem: string;
     methods: string;
     results: string;
